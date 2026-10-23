@@ -1,6 +1,6 @@
 # Agent Access (MCP)
 
-Git Repo Sync exposes repository inspection and sync triggering to agents as an MCP (Model Context Protocol) server over stdio. Repository configuration is **read-only**: the source and backup targets are derived from each local repository's `.git/config`, and configuration tools answer with git guidance instead of modifying anything. Agents run the app's `mcp` mode as a child process; it talks newline-delimited JSON-RPC 2.0 and shares the same SQLite database as the GUI.
+Git Repo Sync exposes repository inspection and sync triggering to agents as an MCP (Model Context Protocol) server over stdio. Repository configuration is **read-only**: the source and backup targets are derived from each local repository's `.git/config`; the app neither manages clones and remotes nor offers tools to add, edit or remove repositories. The repository list **is the physical reality** — it is produced by scanning the first-level subdirectories of the base directory on every call, and a directory that disappears leaves the list. Agents run the app's `mcp` mode as a child process; it talks newline-delimited JSON-RPC 2.0 and shares the same SQLite database as the GUI.
 
 ## Client Configuration
 
@@ -27,14 +27,10 @@ Copy the API Key from the app's Settings (or MCP) page first, then configure you
 
 | Tool | Description |
 | --- | --- |
-| `list_repos` | List all repositories with their latest sync status |
-| `discover_repos` | Scan the base directory and register existing local repositories (same discovery as the GUI); returns the full list |
-| `add_repo` | Repository configuration is read-only: returns git guidance for configuring a repository yourself (changes nothing) |
-| `update_repo` | Repository configuration is read-only: returns git guidance for changing a repository's configuration (changes nothing) |
-| `remove_repo` | Repository configuration is read-only: returns git guidance for removing a registration (changes nothing) |
-| `sync_repo` | Sync one repository immediately (asynchronous) |
-| `sync_repos` | Trigger syncs in bulk: an `ids` list or a `days` range (0 = all, N = stale within N days, including never-synced — same semantics as the UI); unconfigured repositories are skipped and reported |
-| `stop_syncs` | Stop syncing: terminate queued and running tasks (`ids` optional, defaults to all active tasks), effective across processes; returns the dequeued and stop-flagged repositories |
+| `list_repos` | List the repositories under the base directory (scanned live from disk) with their latest sync status |
+| `sync_repo` | Sync one repository immediately (`name`, asynchronous) |
+| `sync_repos` | Trigger syncs in bulk: a `names` list or a `days` range (0 = all, N = stale within N days, including never-synced — same semantics as the UI); unconfigured repositories are skipped and reported |
+| `stop_syncs` | Stop syncing: terminate queued and running tasks (`names` optional, defaults to all active tasks), effective across processes; returns the dequeued and stop-flagged repositories |
 | `get_sync_status` | Query the latest sync status of all repositories |
 | `list_logs` | List operation logs newest-first (`limit` optional, default 200, max 1000; read-only, writes no log) |
 | `get_base_dir` | Get the local base directory |
@@ -42,11 +38,21 @@ Copy the API Key from the app's Settings (or MCP) page first, then configure you
 
 ## Tool Semantics
 
-The repository `name` doubles as the relay directory name and the discovery identity, and is unique:
+A repository's identity is its directory name `name` under the base directory:
 
-- **Repository configuration is read-only**: `add_repo` / `update_repo` / `remove_repo` are kept for compatibility and answer with git guidance (clone into the `{base directory}/{repo name}` relay directory yourself, add backup targets with `git remote add <remote> <url>`, etc.) without changing anything; the sync tools (`sync_repo` / `sync_repos` / `stop_syncs`) operate on registered repositories
-- `upstream` is a reserved remote name: auto discovery excludes it (a fork's upstream never participates in syncing, so a fork is never pushed back to its origin)
-- Git repositories inside the base directory are registered automatically; the source URL and the remote set always align with `.git/config` — new remotes become targets, removed ones are dropped
+- **The list is the physical reality**: the repository list is produced by scanning the first-level subdirectories of the base directory on every call — any directory containing `.git` is a repository, and its source and backup targets are derived from `.git/config`. A directory that disappears leaves the list and stops participating in syncs; putting it back brings it back automatically
+- **Repository configuration is read-only**: the app neither manages clones and remotes nor offers tools to add, edit or remove repositories — clone the repository into the `{base directory}/{repo name}` relay directory yourself, and add backup targets with `git remote add <remote> <url>`
+- `upstream` is a reserved remote name: it is excluded when scanning (a fork's upstream never participates in syncing, so a fork is never pushed back to its origin)
+
+## Help
+
+The protocol provides a `help` method that returns exactly the same help text as the command-line `--help` (commands, environment variables, the repository conventions, the tool list and parameter names):
+
+```json
+{"jsonrpc": "2.0", "id": 1, "method": "help"}
+```
+
+Agents can learn how to use the server from it, without reading the docs.
 
 ## Localization
 

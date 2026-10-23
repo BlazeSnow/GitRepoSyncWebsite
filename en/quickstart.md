@@ -4,12 +4,12 @@
 
 Download the installer for your platform from [GitHub Releases](https://github.com/BlazeSnow/GitRepoSync/releases/latest):
 
-| Platform            | Package                                      |
-| ------------------- | -------------------------------------------- |
+| Platform            | Package                                        |
+| ------------------- | ---------------------------------------------- |
 | Windows x64         | `GitRepoSync_<version>_x64-setup.exe` / `.msi` |
-| macOS Apple Silicon | `GitRepoSync_<version>_aarch64.dmg`          |
-| macOS Intel         | `GitRepoSync_<version>_x64.dmg`              |
-| Linux x64           | `.deb` / `.rpm` / `.AppImage`                |
+| macOS Apple Silicon | `GitRepoSync_<version>_aarch64.dmg`            |
+| macOS Intel         | `GitRepoSync_<version>_x64.dmg`                |
+| Linux x64           | `.deb` / `.rpm` / `.AppImage`                  |
 
 Versions in the form `vX.Y.Z-beta.N` are betas: more frequent updates, but potentially less stable.
 
@@ -33,13 +33,13 @@ Every repository lives at `{base directory}/{repo name}` and acts as the relay f
 
 ## Add Repositories
 
-Clone or move the repositories you want to back up into the base directory — the app **discovers and registers them automatically** on launch:
+Clone or move the repositories you want to back up into the base directory — the app **scans and lists them live** on launch:
 
 - The `origin` remote becomes the **source**
-- **Every other remote is registered as a backup target** (gitee / gitlab / custom names, 1-to-many; the reserved name `upstream` is excluded, so a fork's upstream remote is never pushed back to)
+- **Every other remote becomes a backup target** (gitee / gitlab / custom names, 1-to-many; the reserved name `upstream` is excluded, so a fork's upstream remote is never pushed back to)
 - A repository without any extra remote is marked "unconfigured" until you add one
 
-Repository configuration is **read-only**: the source and backup targets are derived entirely from `.git/config`, and remotes are managed by you with git — run `git remote add <name> <url>` / `git remote remove <name>` inside the repository and the backup list follows automatically; the app never manages repository configuration for you.
+Repository configuration is **read-only**: the source and backup targets are derived entirely from `.git/config`, and remotes are managed by you with git — run `git remote add <name> <url>` / `git remote remove <name>` inside the repository and the backup list follows automatically; the app never manages repository configuration for you. Moving a repository directory out of the base directory removes it from the list, and it will not be cloned back by a later sync.
 
 ## Start Syncing
 

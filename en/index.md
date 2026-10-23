@@ -19,8 +19,8 @@ features:
     title: 1-to-Many Backup
     details: origin is the source; every other remote (gitee / gitlab / custom names) becomes a backup target, all pushed in one sync
   - icon: 🔍
-    title: Auto Discovery
-    details: Repositories in the base directory are registered automatically; remotes you add or remove stay in sync with the backup list
+    title: Live Scanning
+    details: Repositories in the base directory are listed live; remotes you add or remove stay in sync with the backup list
   - icon: 🕒
     title: Stale-Reminder Sync
     details: Pick a range by last sync time (1 / 3 / 7 / 30 days stale) and catch up on long-unbacked repositories with one click

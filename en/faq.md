@@ -17,11 +17,11 @@ See [how syncing works](/en/sync).
 The repository is missing its `origin` source URL, or has no backup-target remote at all. Add one and it will join syncs:
 
 - Unconfigured repositories do not participate in syncing (skipped by "Start Sync" and rejected by the MCP `sync_repo` tool), avoiding guaranteed "failed" records
-- Add a remote inside the repository (`git remote add <name> <url>`) and the app registers it as a backup target automatically
+- Add a remote inside the repository (`git remote add <name> <url>`) and the app picks it up as a backup target automatically
 
-## How do I stop registering a repository?
+## How do I stop syncing a repository?
 
-Move the repository directory out of the base directory — registration simply follows the directories inside it, so auto discovery no longer registers it, and the repository itself is untouched. The app has no delete entry: repository configuration is read-only (since v1.0.0-beta.6), the source and backup targets are derived from `.git/config`, and remotes are managed with git commands.
+Move the repository directory out of the base directory — the repository list follows the directories inside it, so the repository leaves the list, stops participating in syncs and is never cloned back by a later sync; the repository itself is untouched and comes back as soon as you put it back. The app has no delete entry: repository configuration is read-only (since v1.0.0-beta.6), the source and backup targets are derived from `.git/config`, and remotes are managed with git commands.
 
 ## How does "Keep me signed in for 30 days" work?
 

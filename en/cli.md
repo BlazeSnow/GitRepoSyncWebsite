@@ -30,3 +30,4 @@ git-repo-sync mcp --api-key grs_xxx
 
 - On Windows, release builds are GUI-subsystem (no console): output is written directly when stdout is captured via a pipe or redirection; running `--help` / `--version` from an interactive shell attaches the parent console so the output is visible
 - After an MCP client disconnects, the process waits for in-flight syncs to finish before exiting
+- The MCP protocol provides a `help` method that returns exactly the same help text as `--help`, so agents can learn the usage on their own (see [Agent Access (MCP)](/en/mcp))

@@ -30,3 +30,4 @@ git-repo-sync mcp --api-key grs_xxx
 
 - Windows 下 release 构建为 GUI 子系统（无控制台）：被管道 / 重定向捕获 stdout 时直接输出；在交互 shell 中直接运行 `--help` / `--version` 时自动附加父控制台，输出可见
 - MCP 客户端断开后，进程会等待在途同步完成再退出，不中断同步
+- MCP 协议提供 `help` 方法，返回与 `--help` 完全相同的帮助文本，Agent 可据此自助了解用法（见[Agent 接入（MCP）](/mcp)）

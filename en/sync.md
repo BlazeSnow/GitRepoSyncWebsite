@@ -11,7 +11,7 @@ Source (origin) ──fetch──▶ Relay directory ──push──▶ Backup 
 
 ## 1. Fetch
 
-- If the relay directory (`{base directory}/{repo name}`) does not exist, the repository is cloned from the source first
+- The relay directory (`{base directory}/{repo name}`) is cloned by you beforehand (the app only backs up repositories that are already in place; it manages neither clones nor remotes)
 - Then `git fetch origin --prune --tags` updates only the origin tracking refs
 - **Fetch-only mode**: the working tree is never merged, so uncommitted local changes and merge conflicts cannot interfere — safe to run unattended
 - If the source URL changes, it is updated via `remote set-url` automatically
