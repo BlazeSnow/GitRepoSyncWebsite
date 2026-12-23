@@ -22,14 +22,17 @@ features:
     title: 实时扫描
     details: 基地址内的仓库实时列出，新增 / 删除远端自动同步到备份列表，无需手工维护
   - icon: 🕒
-    title: 定时提醒式同步
-    details: 按「最近同步时间」圈定范围（1 / 3 / 7 / 30 天未同步），一键补齐长期未备份的仓库
+    title: 未同步范围筛选
+    details: 按未同步天数圈定范围（最近 1 / 3 / 7 / 30 天未同步，含从未同步），一键补齐长期未备份的仓库
   - icon: 📦
     title: LFS 与 submodule 支持
     details: 完整备份大文件与子模块，未安装 git-lfs 时自动降级并提示
   - icon: 📜
     title: 操作日志
     details: 登录、同步、配置变更等全部操作入库 SQLite，按时间倒序可查
+  - icon: 📚
+    title: 同步历史
+    details: 每次同步独立记录状态、耗时与完整失败原因（单仓库保留最近 500 条），详情弹窗随时回查
   - icon: 🌐
     title: 中英双语 / 深色模式
     details: 界面语言可切换（简体中文 / English），深浅色跟随系统或手动指定

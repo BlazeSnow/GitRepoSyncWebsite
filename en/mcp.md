@@ -4,7 +4,7 @@ Git Repo Sync exposes repository inspection and sync triggering to agents as an 
 
 ## Client Configuration
 
-Copy the API Key from the app's Settings (or MCP) page first, then configure your MCP client (adjust the path per platform):
+Copy the API Key from the app's **MCP** page first, then configure your MCP client (adjust the path per platform):
 
 ```json
 {
@@ -20,19 +20,20 @@ Copy the API Key from the app's Settings (or MCP) page first, then configure you
 
 ## Authentication
 
-- Provide the API key via the `GIT_REPO_SYNC_API_KEY` environment variable or the `--api-key` argument (the argument wins); it must match the key shown on the Settings page
-- You can regenerate the key on the Settings page at any time — update your client configuration afterwards
+- Provide the API key via the `GIT_REPO_SYNC_API_KEY` environment variable or the `--api-key` argument (the argument wins); it must match the key shown on the **MCP** page
+- You can regenerate the key on the **MCP** page at any time — update your client configuration afterwards
 
 ## Available Tools
 
 | Tool | Description |
 | --- | --- |
-| `list_repos` | List the repositories under the base directory (scanned live from disk) with their latest sync status |
+| `list_repos` | List all Git repositories under the local base directory (scanned live from disk, including unconfigured ones) with their latest sync status |
 | `sync_repo` | Sync one repository immediately (`name`, asynchronous) |
 | `sync_repos` | Trigger syncs in bulk: a `names` list or a `days` range (0 = all, N = stale within N days, including never-synced — same semantics as the UI); unconfigured repositories are skipped and reported |
 | `stop_syncs` | Stop syncing: terminate queued and running tasks (`names` optional, defaults to all active tasks), effective across processes; returns the dequeued and stop-flagged repositories |
 | `get_sync_status` | Query the latest sync status of all repositories |
 | `list_logs` | List operation logs newest-first (`limit` optional, default 200, max 1000; read-only, writes no log) |
+| `list_sync_runs` | Query sync run history (status, start and finish times, operator and full failure reason per run; `name` optional to filter by repository, `limit` optional default 50 and max 500; read-only, writes no log) |
 | `get_base_dir` | Get the local base directory |
 | `set_base_dir` | Change the local base directory |
 

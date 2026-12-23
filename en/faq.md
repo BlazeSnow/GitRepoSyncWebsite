@@ -23,6 +23,10 @@ The repository is missing its `origin` source URL, or has no backup-target remot
 
 Move the repository directory out of the base directory — the repository list follows the directories inside it, so the repository leaves the list, stops participating in syncs and is never cloned back by a later sync; the repository itself is untouched and comes back as soon as you put it back. The app has no delete entry: repository configuration is read-only (since v1.0.0-beta.6), the source and backup targets are derived from `.git/config`, and remotes are managed with git commands.
 
+## Where can I see the full sync failure reason?
+
+Failure reasons on the Logs page are truncated to 300 characters. For the complete text, open the repository's **Details** dialog and check the **Sync history** section at the bottom (stored per run, keeping up to 500 runs per repository), or have an agent call the MCP `list_sync_runs` tool. The error toast right after a failed sync also carries the full reason.
+
 ## How does "Keep me signed in for 30 days" work?
 
 The session token is stored in the database and restored automatically when the app restarts; without it, signing out happens when the app closes.

@@ -4,7 +4,7 @@ Git Repo Sync 以 MCP（Model Context Protocol）Server 的形式向 Agent 开�
 
 ## 客户端配置
 
-先在软件设置页（或 MCP 页）复制 API Key，然后在支持 MCP 的 Agent 客户端中配置（路径按平台调整）：
+先在软件「MCP」页复制 API Key，然后在支持 MCP 的 Agent 客户端中配置（路径按平台调整）：
 
 ```json
 {
@@ -20,19 +20,20 @@ Git Repo Sync 以 MCP（Model Context Protocol）Server 的形式向 Agent 开�
 
 ## 鉴权说明
 
-- APIKEY 通过环境变量 `GIT_REPO_SYNC_API_KEY` 或 `--api-key` 参数提供（参数优先级更高），与软件设置页的 API Key 一致方可访问
-- 可在设置页随时重新生成 API Key，重新生成后需同步更新客户端配置
+- API Key 通过环境变量 `GIT_REPO_SYNC_API_KEY` 或 `--api-key` 参数提供（参数优先级更高），与软件「MCP」页显示的 API Key 一致方可访问
+- 可在「MCP」页随时重新生成 API Key，重新生成后需同步更新客户端配置
 
 ## 可用工具
 
 | 工具 | 说明 |
 | --- | --- |
-| `list_repos` | 列出基地址内的仓库（实时扫描物理目录）及最近同步状态 |
+| `list_repos` | 列出本地仓库目录（基地址）下的所有仓库（实时扫描，含未配置备份的仓库）及最近一次同步状态 |
 | `sync_repo` | 立即同步指定仓库（`name`，异步） |
 | `sync_repos` | 批量触发同步：`names` 列表或 `days` 范围（0=全部，N=最近 N 天未同步，含从未同步，与界面范围一致）；未配置仓库自动跳过，按仓库报告是否启动 |
 | `stop_syncs` | 停止同步：终止排队与运行中的任务（`names` 可选，缺省全部活动任务），跨进程生效；返回出队与标记停止的仓库 |
 | `get_sync_status` | 查询所有仓库最近同步状态 |
 | `list_logs` | 按时间倒序列出操作日志（`limit` 可选，默认 200、上限 1000；只读不写日志） |
+| `list_sync_runs` | 查询同步历史记录（每次同步的状态、开始与结束时间、操作人与完整失败原因；`name` 可选指定仓库，`limit` 可选默认 50、上限 500；只读不写日志） |
 | `get_base_dir` | 查询本地仓库基地址 |
 | `set_base_dir` | 修改本地仓库基地址 |
 

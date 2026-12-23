@@ -33,6 +33,10 @@ For each backup target:
 - When a push is rejected with "LFS objects are missing" (a GitLab indexing race), the app waits 5 seconds, re-uploads LFS and retries once
 - Mirror repositories get `lfs.locksverify=false`: unattended backups do not fail because someone else locked a file
 
+## Sync History
+
+Every sync run (whether it succeeds, fails or is stopped) is recorded in the SQLite `sync_runs` table: repository name, overall status, full untruncated message and failure reason, operator, and start/finish timestamps. Up to 500 runs are kept per repository. View the latest 20 in the **Sync history** section of the detail dialog, or query them via the MCP `list_sync_runs` tool.
+
 ## Reliability Guarantees
 
 - Every network git command has a timeout (default 1800s, LFS 3600s) and an HTTP low-speed abort (120s stall kills it); timeouts and "Stop Sync" kill the child process — stop requests travel through SQLite across processes, so they work from any window (GUI or agent)

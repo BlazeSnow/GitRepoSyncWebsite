@@ -15,8 +15,8 @@
 
 | 项 | 说明 |
 | --- | --- |
-| `mcp --api-key <KEY>` | MCP APIKEY（优先级高于环境变量） |
-| `GIT_REPO_SYNC_API_KEY=<KEY>` | MCP APIKEY 鉴权 |
+| `mcp --api-key <KEY>` | MCP API Key（优先级高于环境变量） |
+| `GIT_REPO_SYNC_API_KEY=<KEY>` | MCP API Key 鉴权 |
 | `GIT_REPO_SYNC_LANG=<zh\|en>` | MCP 消息语言（默认 zh） |
 
 示例：
